@@ -467,7 +467,7 @@ window.addEventListener("drop", (e) => {
   dragDepth = 0;
   overWindow(false);
   if (compressing) {
-    notice("Still compressing — wait for this batch to finish.", "error");
+    notice("Still compressing, wait for this batch to finish.", "error");
     return;
   }
   const dropped = [...(e.dataTransfer?.files || [])];
