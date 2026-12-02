@@ -1,5 +1,18 @@
 # Lessons
 
+## L-005 · 2026-12-02 · bug · A hidden status line made the page scroll
+
+**Symptom:** on desktop the whole page scrolled, showing an empty strip under
+the shell.
+**Cause:** `<p id="announce" class="sr-only">` sits after the `100dvh` shell.
+`.sr-only` was `position: absolute` with no `top` and no `margin`, so it kept
+its place below the shell plus the `<p>`'s default margin, and the document
+grew past the window.
+**Fix:** `.sr-only` sets `top: 0; margin: 0` (b175a82).
+**Prevention:** a visually hidden element MUST set its own position and zero
+margin; check a fixed-height layout for a page scrollbar.
+**Rule in CLAUDE.md:** no
+
 ## L-004 · 2026-08-11 · platform · `mem_limit` is silently discarded on the Pi
 
 **Symptom:** a warning on every `docker compose up`; the memory limit in compose
