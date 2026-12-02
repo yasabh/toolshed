@@ -409,12 +409,12 @@ body.viewing { overflow: hidden; }
 
 /* ---- Toast notices: failures only -----------------------------------------
    One card per message, the state colour only on the icon so the text stays
-   readable, and a × to dismiss. The popover's own UA styles (centred, bordered)
+   readable, and a × to dismiss, bottom-centre. The popover's own UA styles (centred, bordered)
    are reset; layout only applies while it is open, or it would override the
    UA's display:none for a closed popover. */
-#notices:popover-open { position: fixed; inset: auto 24px 44px auto; margin: 0; padding: 0;
+#notices:popover-open { position: fixed; inset: auto 0 44px 0; margin: 0 auto; padding: 0;
            border: 0; background: none; overflow: visible; display: flex;
-           flex-direction: column; gap: 8px; align-items: flex-end;
+           flex-direction: column; gap: 8px; align-items: center;
            width: max-content; max-width: min(440px, calc(100vw - 32px)); }
 .notice { display: flex; align-items: center; gap: 10px; padding: 6px 4px 6px 12px;
           border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
